@@ -567,14 +567,10 @@ export default function Kite() {
       }}>
         {/* Left Side: Brand Logo and Live Indices */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '25px' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-            {/* Redesigned Kite shape SVG logo */}
-            <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M50 0L100 50L50 100L0 50L50 0Z" fill="#ff5722" />
-              <path d="M50 25L75 50L50 75L25 50L50 25Z" fill="#fff" />
-              <circle cx="50" cy="50" r="12" fill="#ff5722" />
-            </svg>
-            <span style={{ fontSize: '18px', fontWeight: '800', color: '#ff5722', letterSpacing: '0.5px' }}>kite</span>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}>
+            {/* Official Zerodha Kite logo */}
+            <img src="/static/images/products/kite-logo.svg" alt="Kite logo" width="26" height="26" style={{ display: 'block' }} />
+            <span style={{ fontSize: '18px', fontWeight: '700', color: '#ff5722', letterSpacing: '0.3px' }}>kite</span>
           </Link>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '15px', fontSize: '12px', borderLeft: '1px solid #eee', paddingLeft: '20px' }}>

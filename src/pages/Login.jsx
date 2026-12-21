@@ -57,14 +57,10 @@ export default function Login() {
           boxShadow: '0 8px 30px rgba(0,0,0,0.04)', boxSizing: 'border-box'
         }}>
           
-          {/* Brand Logo - Stylized Kite Orange Diamond */}
-          <div style={{ marginBottom: '30px' }}>
-            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', marginBottom: '12px', textDecoration: 'none' }} title="Back to Zerodha Home">
-              <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M50 0L100 50L50 100L0 50L50 0Z" fill="#ff5722" />
-                <path d="M50 25L75 50L50 75L25 50L50 25Z" fill="#fff" />
-                <circle cx="50" cy="50" r="12" fill="#ff5722" />
-              </svg>
+          {/* Brand Logo - Official Zerodha Kite Logo */}
+          <div style={{ marginBottom: '26px' }}>
+            <Link to="/" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '12px', textDecoration: 'none' }} title="Back to Zerodha Home">
+              <img src="/static/images/products/kite-logo.svg" alt="Kite logo" width="60" height="60" style={{ display: 'block' }} />
             </Link>
             <h3 style={{ margin: '5px 0 0 0', fontSize: '20px', fontWeight: '500', color: '#444' }}>
               {step === 1 ? 'Login to Kite' : 'Two-factor authentication'}
