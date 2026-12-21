@@ -565,108 +565,119 @@ export default function Kite() {
       {/* Official Kite Top Navigation Header */}
       <header style={{ 
         display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-        padding: '0 30px', height: '56px', borderBottom: '1px solid #e0e0e0', 
+        padding: '0 20px', height: '56px', borderBottom: '1px solid #e0e0e0', 
         background: '#fff', boxSizing: 'border-box', boxShadow: '0 1px 3px rgba(0,0,0,0.03)',
-        zIndex: 1000
+        zIndex: 1000, gap: '16px', flexShrink: 0, overflow: 'visible'
       }}>
         {/* Left Side: Brand Logo and Live Indices */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '25px' }}>
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px', minWidth: 0, flexShrink: 1 }}>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '6px', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
             {/* Official Zerodha Kite logo */}
-            <img src="/static/images/products/kite-logo.svg" alt="Kite logo" width="26" height="26" style={{ display: 'block' }} />
-            <span style={{ fontSize: '18px', fontWeight: '700', color: '#ff5722', letterSpacing: '0.3px' }}>kite</span>
+            <img src="/static/images/products/kite-logo.svg" alt="Kite logo" width="24" height="24" style={{ display: 'block' }} />
+            <span style={{ fontSize: '17px', fontWeight: '700', color: '#ff5722', letterSpacing: '0.2px' }}>kite</span>
           </Link>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '15px', fontSize: '12px', borderLeft: '1px solid #eee', paddingLeft: '20px' }}>
-            <div style={{ color: '#555' }}>
-              NIFTY 50 <span className={flashStates.NIFTY50 === 'up' ? 'flash-up text-up' : flashStates.NIFTY50 === 'down' ? 'flash-down text-down' : 'text-up'} style={{ fontWeight: '600', marginLeft: '3px' }}>
-                {(stockPrices.NIFTY50 || 25299.35).toFixed(2)}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '11.5px', borderLeft: '1px solid #eee', paddingLeft: '16px', whiteSpace: 'nowrap', flexShrink: 0 }}>
+            <div style={{ color: '#555', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontWeight: '500' }}>NIFTY 50</span>
+              <span className={flashStates.NIFTY50 === 'up' ? 'flash-up text-up' : flashStates.NIFTY50 === 'down' ? 'flash-down text-down' : 'text-up'} style={{ fontWeight: '600' }}>
+                {(stockPrices.NIFTY50 || 25553.35).toFixed(2)}
               </span>
-              <span className={getStockPercentChange('NIFTY50').startsWith('+') ? 'text-up' : 'text-down'} style={{ marginLeft: '4px', fontSize: '10px' }}>
+              <span className={getStockPercentChange('NIFTY50').startsWith('+') ? 'text-up' : 'text-down'} style={{ fontSize: '10.5px' }}>
                 ({getStockPercentChange('NIFTY50')})
               </span>
             </div>
-            <div style={{ color: '#555' }}>
-              SENSEX <span className={flashStates.SENSEX === 'up' ? 'flash-up text-up' : flashStates.SENSEX === 'down' ? 'flash-down text-down' : 'text-up'} style={{ fontWeight: '600', marginLeft: '3px' }}>
-                {(stockPrices.SENSEX || 81911.01).toFixed(2)}
+            <div style={{ color: '#555', whiteSpace: 'nowrap', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontWeight: '500' }}>SENSEX</span>
+              <span className={flashStates.SENSEX === 'up' ? 'flash-up text-up' : flashStates.SENSEX === 'down' ? 'flash-down text-down' : 'text-up'} style={{ fontWeight: '600' }}>
+                {(stockPrices.SENSEX || 83164.59).toFixed(2)}
               </span>
-              <span className={getStockPercentChange('SENSEX').startsWith('+') ? 'text-up' : 'text-down'} style={{ marginLeft: '4px', fontSize: '10px' }}>
+              <span className={getStockPercentChange('SENSEX').startsWith('+') ? 'text-up' : 'text-down'} style={{ fontSize: '10.5px' }}>
                 ({getStockPercentChange('SENSEX')})
               </span>
             </div>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '5px',
-              background: liveMarketConnected ? '#e8f5e9' : '#fff3e0',
-              color: liveMarketConnected ? '#2e7d32' : '#e65100',
-              padding: '2px 8px',
-              borderRadius: '12px',
-              fontSize: '10px',
-              fontWeight: '700',
-              letterSpacing: '0.4px',
-              border: `1px solid ${liveMarketConnected ? '#c8e6c9' : '#ffe0b2'}`
-            }}>
+            <div
+              title={liveMarketConnected ? 'Live NSE/BSE market feed active' : 'Connecting to live market feed...'}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '5px',
+                background: liveMarketConnected ? '#e8f5e9' : '#fff3e0',
+                color: liveMarketConnected ? '#2e7d32' : '#e65100',
+                padding: '2px 8px',
+                borderRadius: '12px',
+                fontSize: '10px',
+                fontWeight: '700',
+                letterSpacing: '0.4px',
+                border: `1px solid ${liveMarketConnected ? '#c8e6c9' : '#ffe0b2'}`,
+                whiteSpace: 'nowrap',
+                flexShrink: 0
+              }}
+            >
               <span style={{
                 width: '6px',
                 height: '6px',
                 borderRadius: '50%',
                 background: liveMarketConnected ? '#4caf50' : '#ff9800',
                 display: 'inline-block',
-                boxShadow: `0 0 5px ${liveMarketConnected ? '#4caf50' : '#ff9800'}`
+                boxShadow: `0 0 5px ${liveMarketConnected ? '#4caf50' : '#ff9800'}`,
+                flexShrink: 0
               }}></span>
-              {liveMarketConnected ? 'LIVE FEED (NSE/BSE)' : 'CONNECTING FEED...'}
+              {liveMarketConnected ? 'LIVE' : 'CONNECTING'}
             </div>
           </div>
         </div>
 
-        {/* Center: Main Navigation Menu */}
-        <nav style={{ display: 'flex', gap: '30px', fontSize: '13px', height: '100%' }}>
-          {[
-            { id: 'DASHBOARD', label: 'Dashboard' },
-            { id: 'ORDERS', label: `Orders (${orders.length})` },
-            { id: 'HOLDINGS', label: `Holdings (${holdings.length})` },
-            { id: 'POSITIONS', label: `Positions (${positions.length})` },
-            { id: 'FUNDS', label: 'Funds' },
-            { id: 'APPS', label: 'Apps' }
-          ].map(tab => (
-            <span 
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)} 
-              style={{ 
-                cursor: 'pointer', 
-                display: 'flex', 
-                alignItems: 'center',
-                height: '100%',
-                borderBottom: activeTab === tab.id ? '2px solid #ff5722' : '2px solid transparent',
-                color: activeTab === tab.id ? '#ff5722' : '#555',
-                fontWeight: activeTab === tab.id ? '500' : 'normal',
-                padding: '0 4px',
-                transition: 'all 0.15s ease'
-              }}
-            >
-              {tab.label}
-            </span>
-          ))}
-        </nav>
+        {/* Center/Right: Navigation Menu + Notification & User Profile */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px', height: '100%', flexShrink: 0 }}>
+          <nav style={{ display: 'flex', alignItems: 'center', gap: '18px', fontSize: '12.5px', height: '100%', whiteSpace: 'nowrap', flexShrink: 0 }}>
+            {[
+              { id: 'DASHBOARD', label: 'Dashboard' },
+              { id: 'ORDERS', label: `Orders (${orders.length})` },
+              { id: 'HOLDINGS', label: `Holdings (${holdings.length})` },
+              { id: 'POSITIONS', label: `Positions (${positions.length})` },
+              { id: 'FUNDS', label: 'Funds' },
+              { id: 'APPS', label: 'Apps' }
+            ].map(tab => (
+              <span 
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)} 
+                style={{ 
+                  cursor: 'pointer', 
+                  display: 'inline-flex', 
+                  alignItems: 'center',
+                  height: '100%',
+                  borderBottom: activeTab === tab.id ? '2px solid #ff5722' : '2px solid transparent',
+                  color: activeTab === tab.id ? '#ff5722' : '#555',
+                  fontWeight: activeTab === tab.id ? '600' : '400',
+                  padding: '0 2px',
+                  transition: 'all 0.15s ease',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0
+                }}
+              >
+                {tab.label}
+              </span>
+            ))}
+          </nav>
 
-        {/* Right Side: Notification & User ID Dropdown */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-          <Bell size={16} style={{ color: '#777', cursor: 'pointer' }} onClick={() => alert('No new notifications today.')} />
-          
-          <div style={{ position: 'relative' }}>
-            <div 
-              onClick={() => setProfileOpen(!profileOpen)}
-              style={{ 
-                display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer', 
-                fontSize: '12px', background: '#f5f5f5', padding: '6px 12px', borderRadius: '15px',
-                border: '1px solid #e0e0e0', color: '#ff5722', fontWeight: '600'
-              }}
-            >
-              <User size={13} />
-              <span>{user.userId}</span>
-              <ChevronDown size={12} style={{ color: '#777' }} />
-            </div>
+          {/* Right Side: Notification & User ID Dropdown */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', borderLeft: '1px solid #eee', paddingLeft: '14px', flexShrink: 0 }}>
+            <Bell size={16} style={{ color: '#777', cursor: 'pointer', flexShrink: 0 }} onClick={() => alert('No new notifications today.')} />
+            
+            <div style={{ position: 'relative', flexShrink: 0 }}>
+              <div 
+                onClick={() => setProfileOpen(!profileOpen)}
+                style={{ 
+                  display: 'flex', alignItems: 'center', gap: '5px', cursor: 'pointer', 
+                  fontSize: '12px', background: '#f5f5f5', padding: '5px 10px', borderRadius: '15px',
+                  border: '1px solid #e0e0e0', color: '#ff5722', fontWeight: '600', whiteSpace: 'nowrap'
+                }}
+              >
+                <User size={13} />
+                <span>{user.userId}</span>
+                <ChevronDown size={12} style={{ color: '#777' }} />
+              </div>
 
             {profileOpen && (
               <div style={{
@@ -700,6 +711,7 @@ export default function Kite() {
                 </div>
               </div>
             )}
+          </div>
           </div>
         </div>
       </header>
