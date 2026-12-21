@@ -95,6 +95,7 @@ export const AppProvider = ({ children }) => {
 
   // Real-time stock prices & tick engine
   const [stockPrices, setStockPrices] = useState(initialStockPrices);
+  const [prevCloses, setPrevCloses] = useState(basePrices);
   const [marketStats, setMarketStats] = useState(stockStats);
   const [liveMarketConnected, setLiveMarketConnected] = useState(false);
   const [lastMarketUpdate, setLastMarketUpdate] = useState(null);
@@ -125,6 +126,21 @@ export const AppProvider = ({ children }) => {
                 if (data.quotes.SBIN?.price) updated.SBIN = data.quotes.SBIN.price;
                 if (data.quotes['NIFTY 50']?.price) updated.NIFTY50 = data.quotes['NIFTY 50'].price;
                 if (data.quotes['SENSEX']?.price) updated.SENSEX = data.quotes['SENSEX'].price;
+                return updated;
+              });
+
+              // Synchronize live previous closes for accurate daily P&L
+              setPrevCloses(prev => {
+                const updated = { ...prev };
+                if (data.quotes.LTIM?.close) updated.LTIM = data.quotes.LTIM.close;
+                if (data.quotes.RELIANCE?.close) updated.RELIANCE = data.quotes.RELIANCE.close;
+                if (data.quotes.TCS?.close) updated.TCS = data.quotes.TCS.close;
+                if (data.quotes.HDFCBANK?.close) updated.HDFCBANK = data.quotes.HDFCBANK.close;
+                if (data.quotes.INFY?.close) updated.INFY = data.quotes.INFY.close;
+                if (data.quotes.ITC?.close) updated.ITC = data.quotes.ITC.close;
+                if (data.quotes.SBIN?.close) updated.SBIN = data.quotes.SBIN.close;
+                if (data.quotes['NIFTY 50']?.close) updated.NIFTY50 = data.quotes['NIFTY 50'].close;
+                if (data.quotes['SENSEX']?.close) updated.SENSEX = data.quotes['SENSEX'].close;
                 return updated;
               });
 
@@ -383,7 +399,7 @@ export const AppProvider = ({ children }) => {
     <AppContext.Provider value={{
       isAuthenticated, user, login, logout, validateCredentials, verifyOtpAndLogin,
       margin, holdings, orders, positions, mutualFunds, mfHoldings, kyc, setKyc, tickets, setTickets, stockPrices,
-      marketStats, basePrices, executeOrder, depositCash, withdrawCash, setHoldings, setMfHoldings,
+      marketStats, basePrices: prevCloses, executeOrder, depositCash, withdrawCash, setHoldings, setMfHoldings,
       liveMarketConnected, lastMarketUpdate
     }}>
       {children}

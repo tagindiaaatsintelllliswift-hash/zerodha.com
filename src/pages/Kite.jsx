@@ -254,12 +254,16 @@ export default function Kite() {
   const totalPnl = totalHoldingsValue - totalCostValue;
   const pnlPercent = totalCostValue > 0 ? (totalPnl / totalCostValue) * 100 : 0;
 
-  // Day's P&L calculation
+  // Day's P&L calculation (against live daily previous close)
+  const prevHoldingsValue = holdings.reduce((sum, h) => {
+    const base = basePrices[h.symbol] || h.buyPrice;
+    return sum + (base * h.qty);
+  }, 0);
   const totalDayPnl = holdings.reduce((sum, h) => {
     const base = basePrices[h.symbol] || h.buyPrice;
     return sum + ((h.currentPrice - base) * h.qty);
   }, 0);
-  const dayPnlPercent = totalCostValue > 0 ? (totalDayPnl / totalCostValue) * 100 : 0;
+  const dayPnlPercent = prevHoldingsValue > 0 ? (totalDayPnl / prevHoldingsValue) * 100 : 0;
 
   // Filter watchlists
   const filteredWatchlist = watchlists.filter(sym => 
@@ -872,53 +876,70 @@ export default function Kite() {
               </div>
 
               {/* Portfolio Snapshot brief with Circular Share Count Widget */}
-              <div className="console-card" style={{ padding: '22px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: '600', color: '#333' }}>Portfolio Summary</h3>
-                    <span style={{ fontSize: '11px', background: '#e3f2fd', color: '#1976d2', padding: '1px 7px', borderRadius: '3px', fontWeight: '600' }}>
-                      Real-time Feed Active
+              <div className="console-card" style={{ padding: '24px', borderRadius: '6px', border: '1px solid #eaeaea', boxShadow: '0 1px 4px rgba(0,0,0,0.03)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px', flexWrap: 'wrap', gap: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: '600', color: '#2b2b2b' }}>Portfolio Summary</h3>
+                    <span style={{
+                      fontSize: '10.5px',
+                      background: liveMarketConnected ? '#e8f5e9' : '#e3f2fd',
+                      color: liveMarketConnected ? '#2e7d32' : '#1976d2',
+                      padding: '2px 8px',
+                      borderRadius: '12px',
+                      fontWeight: '600',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      border: `1px solid ${liveMarketConnected ? '#c8e6c9' : '#bbdefb'}`
+                    }}>
+                      <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: liveMarketConnected ? '#4caf50' : '#2196f3' }}></span>
+                      {liveMarketConnected ? 'Live NSE/BSE Feed' : 'Real-time Feed Active'}
                     </span>
                   </div>
-                  <Link to="/console" style={{ fontSize: '12px', color: '#387ed1', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    View Console Backoffice <ArrowUpRight size={12} />
+                  <Link to="/console" style={{ fontSize: '12px', color: '#387ed1', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: '500' }}>
+                    View Console Backoffice <ArrowUpRight size={13} />
                   </Link>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '20px' }}>
-                  {/* Financial Metrics */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '35px', flexWrap: 'wrap' }}>
-                    <div>
-                      <span style={{ fontSize: '11.5px', color: '#888' }}>Holdings Value</span>
-                      <h3 style={{ margin: '4px 0 0 0', fontSize: '22px', color: '#387ed1', fontWeight: '700' }}>
+                <div style={{ display: 'flex', alignItems: 'stretch', justifyContent: 'space-between', flexWrap: 'wrap', gap: '24px' }}>
+                  {/* Financial Metrics Grid */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '20px', flex: '1 1 420px', alignItems: 'center' }}>
+                    <div style={{ borderRight: '1px solid #f0f0f0', paddingRight: '16px' }}>
+                      <span style={{ fontSize: '11.5px', color: '#888', display: 'block', marginBottom: '4px' }}>Holdings Value</span>
+                      <h3 style={{ margin: 0, fontSize: '21px', color: '#387ed1', fontWeight: '700', lineHeight: '1.2' }}>
                         ₹{totalHoldingsValue.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </h3>
-                      <span style={{ fontSize: '11px', color: '#999' }}>Live Demat Valuation</span>
+                      <span style={{ fontSize: '11px', color: '#999', display: 'block', marginTop: '4px' }}>Live Demat Valuation</span>
+                    </div>
+                    <div style={{ borderRight: '1px solid #f0f0f0', paddingRight: '16px' }}>
+                      <span style={{ fontSize: '11.5px', color: '#888', display: 'block', marginBottom: '4px' }}>Total P&amp;L</span>
+                      <h3 className={totalPnl >= 0 ? 'text-up' : 'text-down'} style={{ margin: 0, fontSize: '21px', fontWeight: '700', lineHeight: '1.2' }}>
+                        {totalPnl >= 0 ? '+' : ''}₹{totalPnl.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      </h3>
+                      <span style={{ fontSize: '11px', color: '#777', display: 'block', marginTop: '4px' }}>
+                        <strong className={totalPnl >= 0 ? 'text-up' : 'text-down'}>{totalPnl >= 0 ? '+' : ''}{pnlPercent.toFixed(2)}%</strong> • Inv: ₹{totalCostValue.toLocaleString([], { minimumFractionDigits: 0, maximumFractionDigits: 0 })}
+                      </span>
                     </div>
                     <div>
-                      <span style={{ fontSize: '11.5px', color: '#888' }}>Total Returns</span>
-                      <h3 className={totalPnl >= 0 ? 'text-up' : 'text-down'} style={{ margin: '4px 0 0 0', fontSize: '22px', fontWeight: '700' }}>
-                        ₹{totalPnl.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ({pnlPercent.toFixed(2)}%)
+                      <span style={{ fontSize: '11.5px', color: '#888', display: 'block', marginBottom: '4px' }}>Today's Return</span>
+                      <h3 className={totalDayPnl >= 0 ? 'text-up' : 'text-down'} style={{ margin: 0, fontSize: '21px', fontWeight: '700', lineHeight: '1.2' }}>
+                        {totalDayPnl >= 0 ? '+' : ''}₹{totalDayPnl.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </h3>
-                      <span style={{ fontSize: '11px', color: '#999' }}>Investment: ₹{totalCostValue.toLocaleString([], { minimumFractionDigits: 2 })}</span>
-                    </div>
-                    <div>
-                      <span style={{ fontSize: '11.5px', color: '#888' }}>Today's Return</span>
-                      <h3 className={totalDayPnl >= 0 ? 'text-up' : 'text-down'} style={{ margin: '4px 0 0 0', fontSize: '18px', fontWeight: '600' }}>
-                        {totalDayPnl >= 0 ? '+' : ''}₹{totalDayPnl.toLocaleString([], { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ({dayPnlPercent.toFixed(2)}%)
-                      </h3>
-                      <span style={{ fontSize: '11px', color: '#999' }}>Day's P&amp;L</span>
+                      <span style={{ fontSize: '11px', color: '#777', display: 'block', marginTop: '4px' }}>
+                        <strong className={totalDayPnl >= 0 ? 'text-up' : 'text-down'}>{totalDayPnl >= 0 ? '+' : ''}{dayPnlPercent.toFixed(2)}%</strong> • Prev Close
+                      </span>
                     </div>
                   </div>
 
                   {/* Circular Share Count Donut Widget */}
                   <div style={{ 
                     display: 'flex', alignItems: 'center', gap: '18px', 
-                    background: '#f8fafd', padding: '14px 22px', borderRadius: '8px', border: '1px solid #e3eefc'
+                    background: '#f8fafd', padding: '14px 20px', borderRadius: '8px', border: '1px solid #e3eefc',
+                    flex: '0 0 auto'
                   }}>
                     {/* Donut Circle */}
-                    <div style={{ position: 'relative', width: '82px', height: '82px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <svg width="82" height="82" viewBox="0 0 82 82">
+                    <div style={{ position: 'relative', width: '80px', height: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                      <svg width="80" height="80" viewBox="0 0 82 82">
                         {/* Track circle */}
                         <circle cx="41" cy="41" r="33" fill="none" stroke="#e8edf5" strokeWidth="8" />
                         {/* Progress ring 100% */}
@@ -943,16 +964,16 @@ export default function Kite() {
 
                     <div>
                       <div style={{ fontSize: '13.5px', fontWeight: '700', color: '#222', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span>LTIM</span>
+                        <span>LTIM (LTM)</span>
                         <span style={{ fontSize: '10px', background: '#e8f5e9', color: '#2e7d32', padding: '2px 7px', borderRadius: '3px', fontWeight: 'bold' }}>
-                          100% Demat Allocation
+                          100% Demat
                         </span>
                       </div>
                       <div style={{ fontSize: '12px', color: '#555', marginTop: '4px' }}>
-                        Total Shares: <strong style={{ color: '#387ed1', fontSize: '13.5px' }}>{holdings.reduce((sum, h) => sum + h.qty, 0)}</strong> units (Demat Settled)
+                        Total Shares: <strong style={{ color: '#387ed1', fontSize: '13.5px' }}>{holdings.reduce((sum, h) => sum + h.qty, 0)}</strong> units (89 + 43)
                       </div>
                       <div style={{ fontSize: '11.5px', color: '#666', marginTop: '3px' }}>
-                        Avg: ₹{(holdings.find(h => h.symbol === 'LTIM')?.buyPrice || 3770.57).toFixed(2)} • Live CMP: <strong className={flashStates.LTIM === 'up' ? 'flash-up text-up' : flashStates.LTIM === 'down' ? 'flash-down text-down' : ''} style={{ color: '#2e7d32' }}>₹{(stockPrices.LTIM || 4165.00).toFixed(2)}</strong>
+                        Avg: ₹{(holdings.find(h => h.symbol === 'LTIM')?.buyPrice || 3770.57).toFixed(2)} • CMP: <strong className={flashStates.LTIM === 'up' ? 'flash-up text-up' : flashStates.LTIM === 'down' ? 'flash-down text-down' : ''} style={{ color: '#2e7d32' }}>₹{(stockPrices.LTIM || 4165.00).toFixed(2)}</strong>
                       </div>
                     </div>
                   </div>

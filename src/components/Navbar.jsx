@@ -44,20 +44,20 @@ export default function Navbar() {
               {isAuthenticated ? (
                 <Link to="/kite" className="z-nav-kite-btn">Kite Trading</Link>
               ) : (
-                <a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer">Signup</a>
+                <a href="https://zerodha.com/open-account/">Signup</a>
               )}
             </li>
             <li className="hide-on-small">
-              <a href="https://zerodha.com/about/" target="_blank" rel="noreferrer">About</a>
+              <a href="https://zerodha.com/about/">About</a>
             </li>
             <li className="hide-on-small">
-              <a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">Products</a>
+              <a href="https://zerodha.com/products/">Products</a>
             </li>
             <li className="hide-on-small">
-              <a href="https://zerodha.com/pricing/" target="_blank" rel="noreferrer">Pricing</a>
+              <a href="https://zerodha.com/pricing/">Pricing</a>
             </li>
             <li className="hide-on-small">
-              <a href="https://support.zerodha.com/" target="_blank" rel="noreferrer">Support</a>
+              <a href="https://support.zerodha.com/">Support</a>
             </li>
 
             {isAuthenticated ? (
@@ -102,12 +102,12 @@ export default function Navbar() {
                   {isAuthenticated ? (
                     <li><Link to="/kite">Kite Platform</Link></li>
                   ) : (
-                    <li><a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer">Signup</a></li>
+                    <li><a href="https://zerodha.com/open-account/">Signup</a></li>
                   )}
-                  <li><a href="https://zerodha.com/about/" target="_blank" rel="noreferrer">About</a></li>
-                  <li><a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">Products</a></li>
-                  <li><a href="https://zerodha.com/pricing/" target="_blank" rel="noreferrer">Pricing</a></li>
-                  <li><a href="https://support.zerodha.com/" target="_blank" rel="noreferrer">Support</a></li>
+                  <li><a href="https://zerodha.com/about/">About</a></li>
+                  <li><a href="https://zerodha.com/products/">Products</a></li>
+                  <li><a href="https://zerodha.com/pricing/">Pricing</a></li>
+                  <li><a href="https://support.zerodha.com/">Support</a></li>
                   {isAuthenticated ? (
                     <li><a href="#logout" onClick={(e) => { e.preventDefault(); logout(); }}>Logout</a></li>
                   ) : (
