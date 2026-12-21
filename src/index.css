@@ -822,6 +822,271 @@ button.button:hover, .button:hover, input[type=submit]:hover, input[type=button]
   color: #222 !important;
 }
 
+/* ========================================================
+   EXACT ZERODHA.COM NAVBAR & HOMEPAGE PIXEL POLISH
+   ======================================================== */
+.navbar.z-navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: 67px !important;
+  background-color: #fff !important;
+  box-shadow: 2px 1px 2px #eee !important;
+  z-index: 1000 !important;
+  display: flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+}
+
+.z-navbar-inner {
+  width: 1100px !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+  height: 67px !important;
+}
+
+.z-logo-link {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+}
+
+.z-logo-img {
+  height: 17px !important;
+  width: auto !important;
+  display: block !important;
+  position: static !important;
+}
+
+.z-nav-right {
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+}
+
+.z-nav-links {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px !important;
+  white-space: nowrap !important;
+}
+
+.z-nav-links > li {
+  display: flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.z-nav-links > li > a {
+  color: #666 !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+  padding: 8px 0 !important;
+  line-height: 1 !important;
+}
+
+.z-nav-links > li > a:hover {
+  color: #387ed1 !important;
+}
+
+.z-nav-login-btn,
+.z-nav-kite-btn {
+  background-color: #387ed1 !important;
+  color: #fff !important;
+  padding: 8px 18px !important;
+  border-radius: 3px !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  transition: background-color 0.2s ease !important;
+}
+
+.z-nav-login-btn:hover,
+.z-nav-kite-btn:hover {
+  background-color: #222 !important;
+  color: #fff !important;
+}
+
+.z-user-chip {
+  font-size: 12.5px !important;
+  background: #fafafa !important;
+  border: 1px solid #ddd !important;
+  padding: 5px 10px !important;
+  border-radius: 4px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: #424242 !important;
+}
+
+.z-menu-li {
+  position: relative !important;
+}
+
+.z-menu-btn {
+  background: transparent !important;
+  border: none !important;
+  padding: 8px 4px !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: none !important;
+}
+
+.z-menu-btn:hover {
+  background: transparent !important;
+}
+
+.z-menu-btn #nav-icon3 {
+  width: 18px !important;
+  height: 14px !important;
+  top: 0 !important;
+  position: relative !important;
+  display: block !important;
+}
+
+.z-navbar .navbar-menu {
+  top: 52px !important;
+  right: 0 !important;
+  z-index: 1005 !important;
+}
+
+@media only screen and (max-width: 960px) {
+  .z-nav-links {
+    gap: 12px !important;
+  }
+  .z-navbar .navbar-menu {
+    width: calc(100vw - 24px) !important;
+    max-width: 420px !important;
+    right: -8px !important;
+  }
+}
+
+/* Exact Zerodha Homepage Missing Classes */
+.marketing-content {
+  padding-top: 67px !important;
+}
+
+.homepage section.landing {
+  margin-top: 0 !important;
+  padding-top: 76px !important;
+  padding-bottom: 100px !important;
+}
+
+.homepage .landing-image {
+  max-height: 45vh !important;
+  width: auto !important;
+  margin: 0 auto 52px auto !important;
+  display: block !important;
+}
+
+.homepage .landing-heading {
+  font-size: 2.75rem !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  color: #424242 !important;
+  margin: 0 !important;
+}
+
+.homepage .landing-subheading {
+  font-size: 1.25rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: #424242 !important;
+  margin: 14px 0 0 0 !important;
+}
+
+.homepage section.landing .button,
+.homepage #acop_link {
+  margin-top: 32px !important;
+  padding: 10px 32px !important;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  background-color: #387ed1 !important;
+  color: #fff !important;
+  border-radius: 3px !important;
+  display: inline-block !important;
+}
+
+.homepage .ecosystem-links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 22px 0 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 28px !important;
+  flex-wrap: wrap !important;
+}
+
+.homepage .ecosystem-links li {
+  display: inline-flex !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.homepage .ecosystem-links li a {
+  color: #387ed1 !important;
+  font-weight: 500 !important;
+  font-size: 1rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.homepage .ecosystem-links .demo-link {
+  margin-left: 0 !important;
+}
+
+.homepage section.kc-banner-homepage {
+  padding: 24px 20px !important;
+  margin-bottom: 100px !important;
+  background-color: #f6fbff !important;
+}
+
+.homepage section.kc-banner-homepage .kc-banner-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 32px !important;
+}
+
+.homepage .kitefooter-container {
+  padding: 60px 20px 80px 20px !important;
+}
+
+.homepage .kitefooter-container h2 {
+  font-size: 2rem !important;
+  font-weight: 500 !important;
+  color: #424242 !important;
+  margin-bottom: 16px !important;
+}
+
+.homepage .kitefooter-container .button {
+  margin-top: 20px !important;
+  padding: 10px 32px !important;
+  font-size: 1.2rem !important;
+  font-weight: 500 !important;
+  display: inline-block !important;
+}
+
+
 
 
 
