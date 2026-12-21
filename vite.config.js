@@ -7,54 +7,99 @@ function liveMarketPlugin() {
     data: null,
   };
 
-  const STOCKS = ['LTIM', 'RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ITC', 'SBIN'];
-  const SYMBOL_MAP = { LTIM: 'LTM' }; // LTIMindtree renamed ticker to LTM on NSE (Feb 27, 2026)
+  const HEADERS = {
+    'User-Agent':
+      'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+    Accept: 'application/json',
+  };
+
+  // LTIMindtree renamed ticker to LTM on NSE (Feb 27, 2026)
+  const STOCKS = [
+    { key: 'LTIM', groww: 'LTM', yahoo: 'LTM.NS' },
+    { key: 'RELIANCE', groww: 'RELIANCE', yahoo: 'RELIANCE.NS' },
+    { key: 'TCS', groww: 'TCS', yahoo: 'TCS.NS' },
+    { key: 'HDFCBANK', groww: 'HDFCBANK', yahoo: 'HDFCBANK.NS' },
+    { key: 'INFY', groww: 'INFY', yahoo: 'INFY.NS' },
+    { key: 'ITC', groww: 'ITC', yahoo: 'ITC.NS' },
+    { key: 'SBIN', groww: 'SBIN', yahoo: 'SBIN.NS' },
+  ];
+
+  async function fetchFromGroww(growwSym) {
+    const res = await fetch(
+      `https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/NSE/segment/CASH/${growwSym}/latest`,
+      { headers: HEADERS }
+    );
+    if (!res.ok) return null;
+    const d = await res.json();
+    const price = d.ltp || d.close;
+    if (!price) return null;
+    return {
+      price,
+      close: d.close || price,
+      open: d.open || price,
+      high: d.high || price,
+      low: d.low || price,
+      yearHigh: d.yearHighPrice,
+      yearLow: d.yearLowPrice,
+      dayChange: d.dayChange,
+      dayChangePerc: d.dayChangePerc,
+      source: 'GROWW_NSE',
+    };
+  }
+
+  async function fetchFromYahoo(yahooSym) {
+    const res = await fetch(
+      `https://query1.finance.yahoo.com/v8/finance/chart/${yahooSym}?interval=1d`,
+      { headers: HEADERS }
+    );
+    if (!res.ok) return null;
+    const d = await res.json();
+    const meta = d.chart?.result?.[0]?.meta;
+    if (!meta || !meta.regularMarketPrice) return null;
+    const price = meta.regularMarketPrice;
+    const close = meta.chartPreviousClose || meta.previousClose || price;
+    return {
+      price,
+      close,
+      open: meta.regularMarketDayOpen || price,
+      high: meta.regularMarketDayHigh || price,
+      low: meta.regularMarketDayLow || price,
+      yearHigh: meta.fiftyTwoWeekHigh,
+      yearLow: meta.fiftyTwoWeekLow,
+      dayChange: parseFloat((price - close).toFixed(2)),
+      dayChangePerc: close > 0 ? parseFloat((((price - close) / close) * 100).toFixed(2)) : 0,
+      source: 'YAHOO_NSE',
+    };
+  }
 
   async function fetchLiveQuotes() {
     const now = Date.now();
-    // Cache for 3 seconds to avoid spamming external services
-    if (cache.data && now - cache.timestamp < 3000) {
+    // Cache for 2 seconds to avoid spamming external services
+    if (cache.data && now - cache.timestamp < 2000) {
       return cache.data;
     }
 
     const quotes = {};
 
-    // 1. Fetch individual stocks via Groww live endpoint
+    // 1. Fetch individual stocks (Primary: Groww NSE Live, Automatic Fallback: Yahoo Finance v8)
     await Promise.allSettled(
-      STOCKS.map(async (sym) => {
+      STOCKS.map(async ({ key, groww, yahoo }) => {
         try {
-          const exchangeSym = SYMBOL_MAP[sym] || sym;
-          const res = await fetch(
-            `https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/NSE/segment/CASH/${exchangeSym}/latest`,
-            {
-              headers: {
-                'User-Agent':
-                  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-                Accept: 'application/json',
-              },
-            }
-          );
-          if (res.ok) {
-            const d = await res.json();
-            quotes[sym] = {
-              price: d.ltp || d.close,
-              close: d.close || d.ltp,
-              open: d.open || d.ltp,
-              high: d.high || d.ltp,
-              low: d.low || d.ltp,
-              yearHigh: d.yearHighPrice,
-              yearLow: d.yearLowPrice,
-              dayChange: d.dayChange,
-              dayChangePerc: d.dayChangePerc,
-            };
-          }
+          let quote = await fetchFromGroww(groww);
+          if (!quote) quote = await fetchFromYahoo(yahoo);
+          if (quote) quotes[key] = quote;
         } catch (e) {
-          // ignore individual error
+          try {
+            const fallback = await fetchFromYahoo(yahoo);
+            if (fallback) quotes[key] = fallback;
+          } catch (_) {
+            // ignore
+          }
         }
       })
     );
 
-    // 2. Fetch indices via Yahoo Finance chart API
+    // 2. Fetch live indices via Yahoo Finance v8 API
     const INDICES = [
       { key: 'NIFTY 50', sym: '%5ENSEI' },
       { key: 'SENSEX', sym: '%5EBSESN' },
@@ -63,30 +108,8 @@ function liveMarketPlugin() {
     await Promise.allSettled(
       INDICES.map(async ({ key, sym }) => {
         try {
-          const res = await fetch(
-            `https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=1d`,
-            {
-              headers: {
-                'User-Agent':
-                  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-              },
-            }
-          );
-          if (res.ok) {
-            const d = await res.json();
-            const meta = d.chart?.result?.[0]?.meta;
-            if (meta) {
-              const price = meta.regularMarketPrice;
-              const close = meta.chartPreviousClose || meta.previousClose || price;
-              quotes[key] = {
-                price,
-                close,
-                open: meta.regularMarketDayOpen || price,
-                high: meta.regularMarketDayHigh || price,
-                low: meta.regularMarketDayLow || price,
-              };
-            }
-          }
+          const quote = await fetchFromYahoo(sym);
+          if (quote) quotes[key] = quote;
         } catch (e) {
           // ignore
         }
@@ -97,8 +120,9 @@ function liveMarketPlugin() {
       timestamp: now,
       data: {
         success: true,
-        source: 'LIVE_NSE_BSE',
+        source: 'LIVE_NSE_BSE_DUAL_FREE_API',
         timestamp: new Date().toISOString(),
+        count: Object.keys(quotes).length,
         quotes,
       },
     };

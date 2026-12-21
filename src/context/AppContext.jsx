@@ -14,15 +14,15 @@ const initialMutualFunds = [
 ];
 
 export const basePrices = {
-  LTIM: 4161.20,     // Prev Close NSE (LTM)
-  RELIANCE: 1335.40, // Prev Close NSE
-  TCS: 2472.10,      // Prev Close NSE
-  HDFCBANK: 806.60,  // Prev Close NSE
-  INFY: 1155.00,     // Prev Close NSE
-  ITC: 285.00,       // Prev Close NSE
-  SBIN: 1061.20,     // Prev Close NSE
-  NIFTY50: 25044.70, // Prev Close NSE
-  SENSEX: 81106.60   // Prev Close BSE
+  LTIM: 4161.20,     // Live Prev Close NSE (LTM)
+  RELIANCE: 1246.00, // Live Prev Close NSE
+  TCS: 2540.00,      // Live Prev Close NSE
+  HDFCBANK: 876.45,  // Live Prev Close NSE
+  INFY: 1098.90,     // Live Prev Close NSE
+  ITC: 305.00,       // Live Prev Close NSE
+  SBIN: 1112.00,     // Live Prev Close NSE
+  NIFTY50: 25728.55, // Live Prev Close NSE
+  SENSEX: 83654.40   // Live Prev Close BSE
 };
 
 export const stockStats = {
@@ -38,15 +38,15 @@ export const stockStats = {
 };
 
 const initialStockPrices = {
-  LTIM: 4165.00,
-  RELIANCE: 1339.70,
-  TCS: 2442.40,
-  HDFCBANK: 812.30,
-  INFY: 1151.20,
-  ITC: 284.05,
-  SBIN: 1086.50,
-  NIFTY50: 25299.35,
-  SENSEX: 81911.01
+  LTIM: 4178.80,
+  RELIANCE: 1231.80,
+  TCS: 2505.50,
+  HDFCBANK: 872.00,
+  INFY: 1113.00,
+  ITC: 302.55,
+  SBIN: 1081.30,
+  NIFTY50: 25553.35,
+  SENSEX: 83164.59
 };
 
 export const AppProvider = ({ children }) => {
