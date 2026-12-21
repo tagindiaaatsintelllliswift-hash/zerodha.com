@@ -59,9 +59,9 @@ export default function Footer() {
           </div>
           <div class="columns nine">
             <div class="row between">
-              <div class="columns three">
-                <ul class="list-style">
-                  <li class="nav-head">Account</li>
+              <div className="columns three">
+                <h2 className="nav-head">Account</h2>
+                <ul className="list-style">
                   <li><a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer">Open demat account</a></li>
                   <li><a href="https://zerodha.com/open-account/minor/" target="_blank" rel="noreferrer">Minor demat account</a></li>
                   <li><a href="https://zerodha.com/open-account/nri/" target="_blank" rel="noreferrer">NRI demat account</a></li>
@@ -72,9 +72,9 @@ export default function Footer() {
                   <li><a href="https://zerodha.com/mtf/" target="_blank" rel="noreferrer">MTF</a></li>
                 </ul>
               </div>
-              <div class="columns three">
-                <ul class="list-style">
-                  <li class="nav-head">Support</li>
+              <div className="columns three">
+                <h2 className="nav-head">Support</h2>
+                <ul className="list-style">
                   <li><a href="https://zerodha.com/contact/" target="_blank" rel="noreferrer">Contact us</a></li>
                   <li><a href="https://support.zerodha.com/" target="_blank" rel="noreferrer">Support portal</a></li>
                   <li><a target="_blank" rel="noreferrer" href="https://support.zerodha.com/category/your-zerodha-account/your-profile/ticket-creation/articles/how-do-i-create-a-ticket-at-zerodha">How to file a complaint?</a></li>
@@ -85,9 +85,9 @@ export default function Footer() {
                   <li><a href="https://zerodha.com/resources/" target="_blank" rel="noreferrer">Downloads</a></li>
                 </ul>
               </div>
-              <div class="columns three">
-                <ul class="list-style">
-                  <li class="nav-head">Company</li>
+              <div className="columns three">
+                <h2 className="nav-head">Company</h2>
+                <ul className="list-style">
                   <li><a href="https://zerodha.com/about/" target="_blank" rel="noreferrer">About</a></li>
                   <li><a href="https://zerodha.com/about/philosophy/" target="_blank" rel="noreferrer">Philosophy</a></li>
                   <li><a href="https://zerodha.com/media/" target="_blank" rel="noreferrer">Press &amp; media</a></li>
@@ -98,9 +98,9 @@ export default function Footer() {
                   <li><a href="https://zerodha.com/refer/" target="_blank" rel="noreferrer">Referral program</a></li>
                 </ul>
               </div>
-              <div class="columns three">
-                <ul class="list-style">
-                  <li class="nav-head">Quick links</li>
+              <div className="columns three">
+                <h2 className="nav-head">Quick links</h2>
+                <ul className="list-style">
                   <li><a href="https://zerodha.com/ipo/" target="_blank" rel="noreferrer">Upcoming IPOs</a></li>
                   <li><a href="https://zerodha.com/pricing/" target="_blank" rel="noreferrer">Brokerage charges</a></li>
                   <li><a href="https://zerodha.com/marketintel/holiday-calendar/" target="_blank" rel="noreferrer">Market holidays</a></li>
