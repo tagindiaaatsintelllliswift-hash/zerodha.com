@@ -75,11 +75,12 @@ export default function Footer() {
               <div class="columns three">
                 <ul class="list-style">
                   <li class="nav-head">Support</li>
-                  <li><a href="https://support.zerodha.com/" target="_blank" rel="noreferrer">Contact us</a></li>
+                  <li><a href="https://zerodha.com/contact/" target="_blank" rel="noreferrer">Contact us</a></li>
                   <li><a href="https://support.zerodha.com/" target="_blank" rel="noreferrer">Support portal</a></li>
                   <li><a target="_blank" rel="noreferrer" href="https://support.zerodha.com/category/your-zerodha-account/your-profile/ticket-creation/articles/how-do-i-create-a-ticket-at-zerodha">How to file a complaint?</a></li>
                   <li><a target="_blank" rel="noreferrer" href="https://support.zerodha.com/category/your-zerodha-account/your-profile/ticket-creation/articles/track-complaints-or-tickets">Status of your complaints</a></li>
-                  <li><a href="https://zerodha.com/marketintel/bulletin/" target="_blank" rel="noreferrer">Circular / Bulletin</a></li>
+                  <li><a href="https://zerodha.com/marketintel/bulletin/" target="_blank" rel="noreferrer">Bulletin</a></li>
+                  <li><a href="https://zerodha.com/marketintel/circulars/" target="_blank" rel="noreferrer">Circular</a></li>
                   <li><a href="https://zerodha.com/z-connect/" target="_blank" rel="noreferrer">Z-Connect blog</a></li>
                   <li><a href="https://zerodha.com/resources/" target="_blank" rel="noreferrer">Downloads</a></li>
                 </ul>
@@ -119,10 +120,10 @@ export default function Footer() {
             Registered Address: Zerodha Broking Ltd., #153/154, 4th Cross, Dollars Colony, Opp. Clarence Public School, J.P Nagar 4th Phase, Bengaluru - 560078, Karnataka, India. For any complaints pertaining to securities broking please write to complaints@zerodha.com, for DP related to dp@zerodha.com. Please ensure you carefully read the Risk Disclosure Document as prescribed by SEBI | ICF
           </p>
           <p>
-            Procedure to file a complaint on <a rel="nofollow" href="https://scores.sebi.gov.in/" target="_blank">SEBI SCORES</a>: Register on SCORES portal. Mandatory details for filing complaints on SCORES: Name, PAN, Address, Mobile Number, E-mail ID. Benefits: Effective Communication, Speedy redressal of the grievances
+            Procedure to file a complaint on <a rel="nofollow noreferrer" href="https://scores.sebi.gov.in/" target="_blank">SEBI SCORES</a> / <a rel="nofollow noreferrer" href="https://smartodr.in/login" target="_blank">SMARTODR</a>: Register on SCORES portal &amp; SMARTODR. Mandatory details for filing complaints on SCORES: Name, PAN, Address, Mobile Number, E-mail ID. Benefits: Effective Communication, Speedy redressal of grievances
           </p>
           <p>
-            <a rel="nofollow" href="https://smartodr.in/" target="_blank">Smart Online Dispute Resolution</a> | <a href="https://zerodha-common.s3.ap-south-1.amazonaws.com/Downloads-and-resources/Smart%20ODR%20info.pdf" target="_blank">Grievances Redressal Mechanism</a>
+            <a rel="nofollow noreferrer" href="https://smartodr.in/" target="_blank">Smart Online Dispute Resolution</a> | <a href="https://zerodha-common.s3.ap-south-1.amazonaws.com/Downloads-and-resources/Smart%20ODR%20info.pdf" target="_blank" rel="noreferrer">Grievances Redressal Mechanism</a> | <a href="https://zerodha-common.s3.ap-south-1.amazonaws.com/Downloads-and-resources/Project+Jagrook.pdf" target="_blank" rel="noreferrer">Project Jagrook by SEBI</a>
           </p>
           <p>
             Investments in securities market are subject to market risks; read all the related documents carefully before investing.
@@ -137,7 +138,7 @@ export default function Footer() {
             "Prevent unauthorised transactions in your account. Update your mobile numbers/email IDs with your stock brokers/depository participants. Receive information of your transactions directly from Exchange/Depositories on your mobile/email at the end of the day. Issued in the interest of investors. KYC is one time exercise while dealing in securities markets - once KYC is done through a SEBI registered intermediary (broker, DP, Mutual Fund etc.), you need not undergo the same process again when you approach another intermediary." Dear Investor, if you are subscribing to an IPO, there is no need to issue a cheque. Please write the Bank account number and sign the IPO application form to authorize your bank to make payment in case of allotment. In case of non allotment the funds will remain in your bank account. As a business we don't give stock tips, and have not authorized anyone to trade on behalf of others. If you find anyone claiming to be part of Zerodha and offering such services, please <a href="https://support.zerodha.com/category/your-zerodha-account/your-profile/ticket-creation/articles/how-do-i-place-a-complaint-at-zerodha">create a ticket here</a>.
           </p>
           <p>
-            *Customers availing insurance advisory services offered by Ditto (Tacterial Consulting Private Limited | IRDAI Registered Corporate Agent (Composite) License No CA0738) will not have access to the exchange investor grievance redressal forum, SEBI SCORES/ODR, or arbitration mechanism for such products.
+            *Customers availing insurance advisory services offered by Ditto (Ditto Insurance Advisory Private Limited, formerly Tacterial Consulting Private Limited | IRDAI Registered Corporate Agent (Composite) License No CA0738) will not have access to the exchange investor grievance redressal forum, SEBI SCORES/ODR, or arbitration mechanism for such products.
           </p>
           <p>Fixed deposit products offered on this platform are third-party products (TPP) and are not Exchange traded products. These are offered through Blostem Fintech Private Limited. Zerodha Broking Limited (SEBI Registration No.: INZ000031633) is acting solely as a distributor for these products. Any disputes arising with respect to such distribution activity will not have access to SEBI SCORES/ODR, Exchange Investor Grievance Redressal Forum, or Arbitration mechanism. Fixed deposits are regulated by the Reserve Bank of India (RBI).</p>
         </div>

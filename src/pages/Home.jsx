@@ -8,25 +8,24 @@ export default function Home() {
       <section class="text-center landing">
         <div class="container">
           <img class="landing-image" src="/static/images/landing.svg" alt="Online stock brokerage platform for trading and investing in stocks, futures, options, commodities, currency, ETFs, mutual funds, and bonds." />
-          <h1 class="landing-heading text-center" style={{ fontSize: '44px', fontWeight: '500', color: '#424242' }}>Invest in everything</h1>
-          <p class="landing-subheading text-center" style={{ fontSize: '20px', color: '#666' }}>
-            Online platform to invest in stocks, derivatives, mutual funds, ETFs, bonds, and more.
+          <h1 class="landing-heading text-center">Invest in everything</h1>
+          <p class="landing-subheading text-center">
+            Online platform to invest in stocks, IPOs, derivatives, mutual funds, ETFs, bonds, and more.
           </p>
-          <a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer" class="button" id="acop_link" style={{ fontSize: '20px', padding: '12px 40px', marginTop: '20px', display: 'inline-block' }}>Sign up for free</a>
+          <a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer" class="button" id="acop_link">Sign up for free</a>
         </div>
       </section>
 
-      {/* Trust with confidence */}
+      {/* Whole ecosystem */}
       <section class="ecosystem">
         <div class="container">
           <div class="row between middle">
             <div class="five columns">
-              <h2 style={{ fontSize: '32px' }}>Trust with confidence</h2>
-              
+              <h2>Trust with confidence</h2>
               <div class="why-us-section">
                 <h3>Customer-first always</h3>
                 <p>
-                  That's why <span class="client-count">1.6+ crore</span> customers trust Zerodha with <span class="aum-value">~ ₹6 lakh crores</span> of equity investments, making us India’s largest broker; contributing to 15% of daily retail exchange volumes in India.
+                  That's why <span class="client-count">1.8+ crore</span> customers trust Zerodha with <span class="aum-value">~ ₹9 lakh crores</span> of equity investments, making us India’s largest broker; contributing to 15% of daily retail exchange volumes in India.
                 </p>
               </div>
               <div class="why-us-section">
@@ -48,13 +47,24 @@ export default function Home() {
                 </p>
               </div>
             </div>
-            <div class="seven columns text-center">
-              <a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">
-                <img src="/static/images/ecosystem.png" alt="The Zerodha Universe" class="ecosystem-image" />
-              </a>
-              <p class="text-center space-top">
-                <a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">Explore our products <i class="icon-arrow-right"></i></a>
-              </p>
+            <div class="seven columns">
+              <div class="text-center">
+                <a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">
+                  <img
+                    src="/static/images/ecosystem.png"
+                    alt="The Zerodha universe: Kite for investing, Console for backoffice, Coin for mutual funds, Sensibull for options, Ditto for insurance, along with Streak, smallcase and Tijori"
+                    class="ecosystem-image"
+                  />
+                </a>
+              </div>
+              <ul class="text-center ecosystem-links">
+                <li>
+                  <a href="https://zerodha.com/products/" target="_blank" rel="noreferrer">Explore our products<i class="icon-arrow-right"></i></a>
+                </li>
+                <li>
+                  <a class="demo-link" href="https://kite-demo.zerodha.com" target="_blank" rel="noreferrer">Try Kite demo <i class="icon-arrow-right"></i></a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -63,12 +73,11 @@ export default function Home() {
       {/* Kite Connect banner */}
       <section class="kc-banner-homepage">
         <div class="kc-banner-container container">
-          <img src="/static/images/kc-logo-landing.svg" alt="Kite Connect logo" />
-          <span class="text-grey" style={{ fontSize: '15px' }}>
-            Need more? Build your own trading and investing experience with Kite Connect, simple HTTP APIs to place orders, stream market data, manage your account, and more. 
-            <a href="https://kite.trade/" target="_blank" rel="noreferrer">Explore <span class="icon icon-arrow-right"></span></a>
+          <img src="/static/images/kc-logo-landing.svg" alt="kite connect logo" />
+          <span class="text-grey">
+            Need more? Build your own trading and investing experience with Kite Connect, simple HTTP APIs to place orders, stream market data, manage your account, and more. <a href="https://zerodha.com/products/api" target="_blank" rel="noreferrer">Explore <span class="icon icon-arrow-right"></span></a>
           </span>
-          <img class="kc-banner-image hide-on-mobile" src="/static/images/kc-banner-image.svg" alt="Kite Connect banner image" />
+          <img class="kc-banner-image hide-on-mobile" src="/static/images/kc-banner-image.svg" alt="" />
         </div>
       </section>
 
@@ -77,49 +86,52 @@ export default function Home() {
         <div class="container">
           <div class="row v-align around">
             <div class="columns five">
-              <h2 style={{ fontSize: '32px' }}>Unbeatable pricing</h2>
+              <h2>Unbeatable pricing</h2>
               <p>
-                We pioneered the concept of discount broking and price transparency in India. Flat fees and no hidden charges.
+                We pioneered the concept of discount broking and price transparency
+                in India. Flat fees and no hidden charges.
               </p>
             </div>
             <div class="columns seven">
               <div class="pricing-box">
-                <img src="/static/images/pricing-eq.svg" alt="Free account opening icon" />
+                <img src="/static/images/pricing-eq.svg" alt="₹0" />
                 <p>Free account<br />opening</p>
               </div>
               <div class="pricing-box">
-                <img src="/static/images/pricing-eq.svg" alt="Free equity delivery icon" />
+                <img src="/static/images/pricing-eq.svg" alt="₹0" />
                 <p>Free equity delivery<br />and direct mutual funds</p>
               </div>
               <div class="pricing-box">
-                <img src="/static/images/other-trades.svg" alt="Intraday and F&O icon" />
+                <img src="/static/images/other-trades.svg" alt="₹20" />
                 <p>Intraday and<br />F&amp;O</p>
               </div>
             </div>
           </div>
           <p class="pricing-link">
-            <a href="https://zerodha.com/pricing/" target="_blank" rel="noreferrer">See pricing <i class="icon-arrow-right"></i></a>
+            <a href="https://zerodha.com/charges/" target="_blank" rel="noreferrer">See pricing <i class="icon-arrow-right"></i></a>
           </p>
         </div>
       </section>
 
       {/* Free and open market education */}
-      <section style={{ paddingBottom: '100px' }}>
+      <section>
         <div class="container">
           <div class="row between v-align">
             <div class="columns five text-center">
               <a href="https://zerodha.com/varsity/" target="_blank" rel="noreferrer">
-                <img class="img-margin" src="/static/images/index-education.svg" alt="Market Education Illustration" />
+                <img class="img-margin" src="/static/images/index-education.svg" alt="Varsity" />
               </a>
             </div>
             <div class="columns six">
-              <h2 style={{ fontSize: '32px' }}>Free and open market education</h2>
+              <h2>Free and open market education</h2>
               <p>
-                Varsity, the largest online stock market education book in the world covering everything from the basics to advanced trading.
+                Varsity, the largest online stock market education book in the world
+                covering everything from the basics to advanced trading.
               </p>
-              <a href="https://zerodha.com/varsity/" target="_blank" rel="noreferrer">Varsity <i class="icon-arrow-right"></i></a>
+              <a href="https://zerodha.com/varsity" target="_blank" rel="noreferrer">Varsity <i class="icon-arrow-right"></i></a>
               <p class="space-top">
-                TradingQ&amp;A, the most active trading and investment community in India for all your market related queries.
+                TradingQ&amp;A, the most active trading and investment community in
+                India for all your market related queries.
               </p>
               <a href="https://tradingqna.com" target="_blank" rel="noreferrer">TradingQ&amp;A <i class="icon-arrow-right"></i></a>
             </div>
@@ -127,14 +139,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Open Account CTA */}
-      <section class="kite-sections text-center kitefooter-container" style={{ padding: '60px 0', borderTop: '1px solid #eee' }}>
+      {/* Open a Zerodha account */}
+      <section class="kite-sections text-center kitefooter-container">
         <div class="mini-container">
-          <h2 style={{ fontSize: '32px' }}>Open a Zerodha account</h2>
+          <h2>Open a Zerodha account</h2>
           <p class="text-grey text-med">
             Modern platforms and apps, ₹0 investments, and flat ₹20 intraday and F&amp;O trades.
           </p>
-          <a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer" class="button" style={{ fontSize: '18px', padding: '10px 30px', display: 'inline-block' }}>Sign up for free</a>
+          <a href="https://zerodha.com/open-account/" target="_blank" rel="noreferrer" class="button">Sign up for free</a>
         </div>
       </section>
     </div>
