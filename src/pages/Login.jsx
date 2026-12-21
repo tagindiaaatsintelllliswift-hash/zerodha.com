@@ -42,7 +42,7 @@ export default function Login() {
     if (loggedIn) {
       navigate('/kite');
     } else {
-      setError('Invalid 2FA OTP or PIN. Please try again.');
+      setError('Invalid MPIN. Please try again.');
     }
   };
 
@@ -63,7 +63,7 @@ export default function Login() {
               <img src="/static/images/products/kite-logo.svg" alt="Kite logo" width="60" height="60" style={{ display: 'block' }} />
             </Link>
             <h3 style={{ margin: '5px 0 0 0', fontSize: '20px', fontWeight: '500', color: '#444' }}>
-              {step === 1 ? 'Login to Kite' : 'Two-factor authentication'}
+              {step === 1 ? 'Login to Kite' : 'Enter MPIN'}
             </h3>
           </div>
 
@@ -133,32 +133,33 @@ export default function Login() {
             </form>
           )}
 
-          {/* STEP 2: 2FA OTP PAGE */}
+          {/* STEP 2: 4-DIGIT MPIN PAGE */}
           {step === 2 && (
             <form onSubmit={handleSubmitOtp} style={{ textAlign: 'left' }} autoComplete="off">
               <p style={{ margin: '0 0 15px 0', fontSize: '12px', color: '#666', lineHeight: '1.5', textAlign: 'center' }}>
-                Enter the mobile OTP or TOTP App PIN to continue verification check.
+                Enter your 4-digit MPIN to unlock your trading account.
               </p>
               
               <div style={{ marginBottom: '20px', textAlign: 'center' }}>
                 <label style={{ fontSize: '11px', color: '#888', textTransform: 'uppercase', letterSpacing: '0.5px', display: 'block', marginBottom: '8px' }}>
-                  Mobile OTP / TOTP
+                  4-Digit MPIN
                 </label>
                 <div style={{ display: 'flex', justifyContent: 'center', gap: '8px' }}>
                   <input 
-                    type="text" 
-                    name="zerodha_totp_val"
-                    autoComplete="one-time-code"
+                    type="password" 
+                    inputMode="numeric"
+                    name="zerodha_mpin_val"
+                    autoComplete="new-password"
                     value={otp}
-                    onChange={(e) => setOtp(e.target.value)}
-                    placeholder="Enter OTP" 
+                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 4))}
+                    placeholder="••••" 
                     required 
-                    maxLength={6}
+                    maxLength={4}
                     autoFocus
                     style={{ 
-                      height: '42px', fontSize: '16px', width: '160px', textAlign: 'center',
+                      height: '44px', fontSize: '20px', width: '160px', textAlign: 'center',
                       fontWeight: '700', boxSizing: 'border-box', border: '1px solid #ccc', borderRadius: '3px',
-                      outline: 'none', transition: 'border-color 0.15s', letterSpacing: '2px'
+                      outline: 'none', transition: 'border-color 0.15s', letterSpacing: '10px', paddingLeft: '10px'
                     }}
                     onFocus={(e) => e.target.style.borderColor = '#ff5722'}
                     onBlur={(e) => e.target.style.borderColor = '#ccc'}
@@ -170,12 +171,12 @@ export default function Login() {
                 type="submit" 
                 className="btn-login"
                 style={{ 
-                  width: '100%', height: '40px', fontSize: '14px', fontWeight: '600', 
+                  width: '100%', height: '42px', fontSize: '14px', fontWeight: '600', 
                   backgroundColor: '#ff5722', color: '#fff', border: 'none', borderRadius: '3px',
                   cursor: 'pointer', transition: 'background-color 0.15s'
                 }}
               >
-                Continue to Trading Desk
+                Unlock Trading Desk
               </button>
 
               <div style={{ textAlign: 'center', marginTop: '15px' }}>

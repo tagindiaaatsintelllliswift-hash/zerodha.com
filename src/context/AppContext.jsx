@@ -254,8 +254,8 @@ export const AppProvider = ({ children }) => {
     return (formattedInput === targetEmail || formattedInput === targetUserId) && password === targetPass;
   };
 
-  const verifyOtpAndLogin = (otp) => {
-    if (otp.trim() === '3776') {
+  const verifyOtpAndLogin = (mpin) => {
+    if (mpin.trim() === '9550') {
       setIsAuthenticated(true);
       return true;
     }
