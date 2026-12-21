@@ -60,8 +60,8 @@ export const AppProvider = ({ children }) => {
   const [margin, setMargin] = useState(124500.75); // wallet balance
   const [holdings, setHoldings] = useState(initialHoldings);
   const [orders, setOrders] = useState([
-    { id: 'ORD001', symbol: 'LTIM', type: 'BUY', product: 'CNC', qty: 89, price: 3580.0, status: 'COMPLETE', time: '09:15:24 AM' },
-    { id: 'ORD002', symbol: 'LTIM', type: 'BUY', product: 'CNC', qty: 43, price: 4165.0, status: 'COMPLETE', time: '12:35:00 PM' }
+    { id: 'ORD001', symbol: 'LTIM', type: 'BUY', product: 'CNC', qty: 89, price: 3580.0, status: 'COMPLETE', time: '22 Jun 2026, 11:39 AM' },
+    { id: 'ORD002', symbol: 'LTIM', type: 'BUY', product: 'CNC', qty: 43, price: 4165.0, status: 'COMPLETE', time: '21 Dec 2026, 04:59 PM' }
   ]);
   const [positions, setPositions] = useState([
     { symbol: 'LTIM', type: 'CNC', qty: 132, buyPrice: 3770.57, currentPrice: 4165.00 }
