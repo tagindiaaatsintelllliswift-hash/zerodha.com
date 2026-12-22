@@ -1,5 +1,6 @@
 import React, { useState, useContext, useEffect, useRef } from 'react';
 import { AppContext, basePrices as defaultBasePrices, stockStats as defaultStockStats } from '../context/AppContext';
+import { WATCHLIST_PAGES, ALL_WATCHLIST_SYMBOLS } from '../data/watchlists';
 import { useNavigate, Link } from 'react-router-dom';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { 
@@ -96,16 +97,15 @@ export default function Kite() {
 
   const navigate = useNavigate();
   
-  // Custom stock watchlists
-  const watchlists = ['LTIM', 'RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ITC', 'SBIN'];
-  
   // Navigation & stock state
   const [selectedStock, setSelectedStock] = useState('LTIM');
   const [chartData, setChartData] = useState([]);
   const [activeTab, setActiveTab] = useState('DASHBOARD'); // DASHBOARD, ORDERS, HOLDINGS, POSITIONS, FUNDS, APPS
   
-  // Watchlist page & search filters
+  // Watchlist page & search filters (7 distinct pages, 43 real live NSE stocks)
   const [watchlistPage, setWatchlistPage] = useState(1);
+  const currentWatchlist = WATCHLIST_PAGES[watchlistPage] || WATCHLIST_PAGES[1];
+  const watchlists = currentWatchlist.symbols;
   const [searchQuery, setSearchQuery] = useState('');
   
   // Inline Market Depth state in Sidebar
@@ -265,10 +265,11 @@ export default function Kite() {
   }, 0);
   const dayPnlPercent = prevHoldingsValue > 0 ? (totalDayPnl / prevHoldingsValue) * 100 : 0;
 
-  // Filter watchlists
-  const filteredWatchlist = watchlists.filter(sym => 
-    sym.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Filter watchlists (search across ALL 43 live NSE stocks when typing)
+  const trimmedSearch = searchQuery.trim().toLowerCase();
+  const filteredWatchlist = trimmedSearch
+    ? ALL_WATCHLIST_SYMBOLS.filter(sym => sym.toLowerCase().includes(trimmedSearch))
+    : watchlists;
 
   // Full High-Fidelity Zerodha Market Depth Drawer
   const renderInlineMarketDepth = (sym) => {
@@ -727,7 +728,7 @@ export default function Kite() {
             <div style={{ position: 'relative' }}>
               <input 
                 type="text" 
-                placeholder="Search eg: infy bse, reliance..." 
+                placeholder="Search eg: wipro, maruti, sunpharma..." 
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ 
@@ -849,7 +850,12 @@ export default function Kite() {
                 </span>
               ))}
             </div>
-            <Settings size={12} style={{ cursor: 'pointer', color: '#777' }} onClick={() => alert('Watchlist customizer active.')} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '10px', color: '#888', fontWeight: '500', maxWidth: '100px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={currentWatchlist.name}>
+                {currentWatchlist.name}
+              </span>
+              <Settings size={12} style={{ cursor: 'pointer', color: '#777' }} onClick={() => alert(`Showing ${watchlists.length} live NSE stocks in "${currentWatchlist.name}" (43 stocks across 7 watchlists).`)} />
+            </div>
           </div>
         </div>
 

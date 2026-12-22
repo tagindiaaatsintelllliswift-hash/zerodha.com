@@ -114,60 +114,51 @@ export const AppProvider = ({ children }) => {
               setLiveMarketConnected(true);
               setLastMarketUpdate(new Date());
 
-              // Synchronize live prices from actual market
+              // Dynamically synchronize ALL live stock & index prices from actual market API
               setStockPrices(prev => {
                 const updated = { ...prev };
-                if (data.quotes.LTIM?.price) updated.LTIM = data.quotes.LTIM.price;
-                if (data.quotes.RELIANCE?.price) updated.RELIANCE = data.quotes.RELIANCE.price;
-                if (data.quotes.TCS?.price) updated.TCS = data.quotes.TCS.price;
-                if (data.quotes.HDFCBANK?.price) updated.HDFCBANK = data.quotes.HDFCBANK.price;
-                if (data.quotes.INFY?.price) updated.INFY = data.quotes.INFY.price;
-                if (data.quotes.ITC?.price) updated.ITC = data.quotes.ITC.price;
-                if (data.quotes.SBIN?.price) updated.SBIN = data.quotes.SBIN.price;
-                if (data.quotes['NIFTY 50']?.price) updated.NIFTY50 = data.quotes['NIFTY 50'].price;
-                if (data.quotes['SENSEX']?.price) updated.SENSEX = data.quotes['SENSEX'].price;
+                Object.entries(data.quotes).forEach(([sym, q]) => {
+                  if (!q || !q.price) return;
+                  if (sym === 'NIFTY 50') updated.NIFTY50 = q.price;
+                  else updated[sym] = q.price;
+                });
                 return updated;
               });
 
-              // Synchronize live previous closes for accurate daily P&L
+              // Dynamically synchronize ALL live previous closes for accurate daily P&L
               setPrevCloses(prev => {
                 const updated = { ...prev };
-                if (data.quotes.LTIM?.close) updated.LTIM = data.quotes.LTIM.close;
-                if (data.quotes.RELIANCE?.close) updated.RELIANCE = data.quotes.RELIANCE.close;
-                if (data.quotes.TCS?.close) updated.TCS = data.quotes.TCS.close;
-                if (data.quotes.HDFCBANK?.close) updated.HDFCBANK = data.quotes.HDFCBANK.close;
-                if (data.quotes.INFY?.close) updated.INFY = data.quotes.INFY.close;
-                if (data.quotes.ITC?.close) updated.ITC = data.quotes.ITC.close;
-                if (data.quotes.SBIN?.close) updated.SBIN = data.quotes.SBIN.close;
-                if (data.quotes['NIFTY 50']?.close) updated.NIFTY50 = data.quotes['NIFTY 50'].close;
-                if (data.quotes['SENSEX']?.close) updated.SENSEX = data.quotes['SENSEX'].close;
+                Object.entries(data.quotes).forEach(([sym, q]) => {
+                  if (!q || !q.close) return;
+                  if (sym === 'NIFTY 50') updated.NIFTY50 = q.close;
+                  else updated[sym] = q.close;
+                });
                 return updated;
               });
 
-              // Synchronize High / Low / 52W from live market
+              // Dynamically synchronize High / Low / Open / Volume / 52W from live market
               setMarketStats(prev => {
                 const updated = { ...prev };
-                ['LTIM', 'RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ITC', 'SBIN'].forEach(s => {
-                  const q = data.quotes[s];
-                  if (q && updated[s]) {
-                    updated[s] = {
-                      ...updated[s],
-                      high: q.high || updated[s].high,
-                      low: q.low || updated[s].low,
-                      open: q.open || updated[s].open,
-                      high52: q.yearHigh || updated[s].high52,
-                      low52: q.yearLow || updated[s].low52
-                    };
-                  }
+                Object.entries(data.quotes).forEach(([sym, q]) => {
+                  if (!q) return;
+                  const stateKey = sym === 'NIFTY 50' ? 'NIFTY50' : sym;
+                  const existing = updated[stateKey] || {
+                    name: stateKey,
+                    lotSize: 1,
+                    volume: 0,
+                    high52: q.yearHigh || q.high || q.price,
+                    low52: q.yearLow || q.low || q.price,
+                  };
+                  updated[stateKey] = {
+                    ...existing,
+                    high: q.high || existing.high || q.price,
+                    low: q.low || existing.low || q.price,
+                    open: q.open || existing.open || q.price,
+                    volume: q.volume || existing.volume || 0,
+                    high52: q.yearHigh || existing.high52,
+                    low52: q.yearLow || existing.low52,
+                  };
                 });
-                if (data.quotes['NIFTY 50'] && updated.NIFTY50) {
-                  const n = data.quotes['NIFTY 50'];
-                  updated.NIFTY50 = { ...updated.NIFTY50, high: n.high || updated.NIFTY50.high, low: n.low || updated.NIFTY50.low };
-                }
-                if (data.quotes['SENSEX'] && updated.SENSEX) {
-                  const s = data.quotes['SENSEX'];
-                  updated.SENSEX = { ...updated.SENSEX, high: s.high || updated.SENSEX.high, low: s.low || updated.SENSEX.low };
-                }
                 return updated;
               });
             }

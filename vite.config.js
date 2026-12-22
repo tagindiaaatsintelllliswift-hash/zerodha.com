@@ -13,20 +13,23 @@ function liveMarketPlugin() {
     Accept: 'application/json',
   };
 
-  // LTIMindtree renamed ticker to LTM on NSE (Feb 27, 2026)
-  const STOCKS = [
-    { key: 'LTIM', groww: 'LTM', yahoo: 'LTM.NS' },
-    { key: 'RELIANCE', groww: 'RELIANCE', yahoo: 'RELIANCE.NS' },
-    { key: 'TCS', groww: 'TCS', yahoo: 'TCS.NS' },
-    { key: 'HDFCBANK', groww: 'HDFCBANK', yahoo: 'HDFCBANK.NS' },
-    { key: 'INFY', groww: 'INFY', yahoo: 'INFY.NS' },
-    { key: 'ITC', groww: 'ITC', yahoo: 'ITC.NS' },
-    { key: 'SBIN', groww: 'SBIN', yahoo: 'SBIN.NS' },
+  // All 43 NSE symbols across 7 Kite Watchlist pages (LTIM maps to live NSE ticker LTM)
+  const ALL_KEYS = [
+    'LTIM', 'RELIANCE', 'TCS', 'HDFCBANK', 'INFY', 'ITC', 'SBIN',
+    'WIPRO', 'HCLTECH', 'TECHM', 'PERSISTENT', 'COFORGE', 'MPHASIS',
+    'ICICIBANK', 'KOTAKBANK', 'AXISBANK', 'INDUSINDBK', 'BAJFINANCE', 'BAJAJFINSV',
+    'MARUTI', 'M&M', 'BAJAJ-AUTO', 'EICHERMOT', 'HEROMOTOCO', 'TVSMOTOR',
+    'NTPC', 'POWERGRID', 'ONGC', 'COALINDIA', 'ADANIENT', 'ADANIPORTS',
+    'SUNPHARMA', 'DRREDDY', 'CIPLA', 'HINDUNILVR', 'NESTLEIND', 'BRITANNIA',
+    'TATASTEEL', 'HINDALCO', 'JSWSTEEL', 'BHARTIARTL', 'TITAN', 'ASIANPAINT',
   ];
 
-  async function fetchFromGroww(growwSym) {
+  const EXCHANGE_MAP = { LTIM: 'LTM' };
+
+  async function fetchFromGroww(sym) {
+    const enc = encodeURIComponent(EXCHANGE_MAP[sym] || sym);
     const res = await fetch(
-      `https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/NSE/segment/CASH/${growwSym}/latest`,
+      `https://groww.in/v1/api/stocks_data/v1/tr_live_prices/exchange/NSE/segment/CASH/${enc}/latest`,
       { headers: HEADERS }
     );
     if (!res.ok) return null;
@@ -39,6 +42,7 @@ function liveMarketPlugin() {
       open: d.open || price,
       high: d.high || price,
       low: d.low || price,
+      volume: d.volume || 0,
       yearHigh: d.yearHighPrice,
       yearLow: d.yearLowPrice,
       dayChange: d.dayChange,
@@ -64,6 +68,7 @@ function liveMarketPlugin() {
       open: meta.regularMarketDayOpen || price,
       high: meta.regularMarketDayHigh || price,
       low: meta.regularMarketDayLow || price,
+      volume: meta.regularMarketVolume || 0,
       yearHigh: meta.fiftyTwoWeekHigh,
       yearLow: meta.fiftyTwoWeekLow,
       dayChange: parseFloat((price - close).toFixed(2)),
@@ -74,23 +79,22 @@ function liveMarketPlugin() {
 
   async function fetchLiveQuotes() {
     const now = Date.now();
-    // Cache for 2 seconds to avoid spamming external services
-    if (cache.data && now - cache.timestamp < 2000) {
+    if (cache.data && now - cache.timestamp < 2500) {
       return cache.data;
     }
 
     const quotes = {};
 
-    // 1. Fetch individual stocks (Primary: Groww NSE Live, Automatic Fallback: Yahoo Finance v8)
     await Promise.allSettled(
-      STOCKS.map(async ({ key, groww, yahoo }) => {
+      ALL_KEYS.map(async (key) => {
+        const yahooSym = `${encodeURIComponent(EXCHANGE_MAP[key] || key)}.NS`;
         try {
-          let quote = await fetchFromGroww(groww);
-          if (!quote) quote = await fetchFromYahoo(yahoo);
+          let quote = await fetchFromGroww(key);
+          if (!quote) quote = await fetchFromYahoo(yahooSym);
           if (quote) quotes[key] = quote;
         } catch (e) {
           try {
-            const fallback = await fetchFromYahoo(yahoo);
+            const fallback = await fetchFromYahoo(yahooSym);
             if (fallback) quotes[key] = fallback;
           } catch (_) {
             // ignore
@@ -99,7 +103,6 @@ function liveMarketPlugin() {
       })
     );
 
-    // 2. Fetch live indices via Yahoo Finance v8 API
     const INDICES = [
       { key: 'NIFTY 50', sym: '%5ENSEI' },
       { key: 'SENSEX', sym: '%5EBSESN' },
